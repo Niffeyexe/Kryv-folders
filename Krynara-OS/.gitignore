@@ -1,0 +1,47 @@
+.env
+.env.local
+!.env.local.example
+node_modules/
+console/.env.local
+__pycache__/
+.venv/
+*.tsbuildinfo
+config/keys.json
+
+# large binaries & local data
+**/ollama-*-darwin
+**/pg_wal/
+*.dll
+*.node
+
+# vendored refs - no node_modules, lock files, or binaries
+_refs/_ref_map-full/intel/node_modules/
+_refs/**/package-lock.json
+**/package-lock.json
+!console/package-lock.json
+
+# database runtime data
+data/db/
+data/openjarvis/
+**/PG_VERSION
+**/postmaster.opts
+**/postmaster.pid
+
+# media & demo assets
+*.mp4
+*.mp3
+!console/src/assets/button-selection.mp3
+!console/src/assets/nexus-orb.mp4
+*.mov
+screenshot.png
+
+# env files (keep .env.example only)
+.env
+!*.env.example
+
+# build artifacts
+.next/
+dist/
+build/
+keys.json
+.env

@@ -1,0 +1,5 @@
+{
+  "prompt": "Generate an E-sports team Flux's banner for the video game \"Tekken 8\"",
+  "quality": "4k",
+  "model": "black-forest-labs/flux.1-schnell"
+}

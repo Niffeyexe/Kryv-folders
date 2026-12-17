@@ -1,0 +1,167 @@
+:root {
+  --primary: #8AF8FF;
+  --primary-text: #050A0E;
+  --focus-ring: #8AF8FF;
+  --primary-hover: #aefbff;
+  --primary-soft: rgba(138, 248, 255, 0.18);
+  --bg-light: #050A0E;
+  --bg-white: rgba(8, 24, 30, 0.9);
+  --bg-card: rgba(8, 24, 30, 0.88);
+  --text-primary: #D4F1F3;
+  --text-secondary: rgba(212, 241, 243, 0.75);
+  --text-muted: rgba(212, 241, 243, 0.54);
+  --border: rgba(138, 248, 255, 0.38);
+  --error: #FF5F6D;
+  --success: #00FF9C;
+  --warning: #FFC857;
+  --error-text: #FF5F6D;
+  --success-text: #00FF9C;
+  --warning-text: #FFC857;
+  --info: #8AF8FF;
+  --shadow-sm: 0 0 15px rgba(138, 248, 255, 0.4);
+  --shadow-md: 0 0 25px rgba(138, 248, 255, 0.5);
+  --shadow-lg: 0 0 40px rgba(138, 248, 255, 0.6);
+  --radius: 8px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-light: #050A0E;
+  --bg-white: rgba(8, 24, 30, 0.9);
+  --bg-card: rgba(8, 24, 30, 0.88);
+  --text-primary: #D4F1F3;
+  --text-secondary: rgba(212, 241, 243, 0.75);
+  --text-muted: rgba(212, 241, 243, 0.54);
+  --border: rgba(138, 248, 255, 0.38);
+  --info: #8AF8FF;
+  --read-tick: #7dd3fc;
+  --error-text: #ff8792;
+  --success-text: var(--success);
+  --warning-text: var(--warning);
+  --primary-soft: rgba(138, 248, 255, 0.18);
+  --primary-text: var(--primary);
+  --shadow-sm: 0 0 15px rgba(138, 248, 255, 0.4);
+  --shadow-md: 0 0 25px rgba(138, 248, 255, 0.5);
+  --shadow-lg: 0 0 40px rgba(138, 248, 255, 0.6);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='moon'] {
+  color-scheme: light;
+  --bg-light: #f7f5f0;
+  --bg-white: rgba(247, 245, 240, 0.92);
+  --bg-card: rgba(247, 245, 240, 0.9);
+  --text-primary: #5a544a;
+  --text-secondary: #8c8376;
+  --text-muted: rgba(90, 84, 74, 0.54);
+  --border: rgba(150, 136, 119, 0.22);
+  --primary: #c9a227;
+  --primary-text: #c9a227;
+  --primary-hover: #b8941f;
+  --primary-soft: rgba(201, 162, 39, 0.12);
+  --focus-ring: #c9a227;
+  --error: #b91c1c;
+  --error-text: #b91c1c;
+  --success: #65a30d;
+  --success-text: #65a30d;
+  --warning: #d97706;
+  --warning-text: #d97706;
+  --info: #c9a227;
+  --shadow-sm: 0 0 15px rgba(201, 162, 39, 0.25);
+  --shadow-md: 0 0 25px rgba(201, 162, 39, 0.3);
+  --shadow-lg: 0 0 40px rgba(201, 162, 39, 0.35);
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg-light: #050A0E;
+    --bg-white: rgba(8, 24, 30, 0.9);
+    --bg-card: rgba(8, 24, 30, 0.88);
+    --text-primary: #D4F1F3;
+    --text-secondary: rgba(212, 241, 243, 0.75);
+    --text-muted: rgba(212, 241, 243, 0.54);
+    --border: rgba(138, 248, 255, 0.38);
+    --info: #8AF8FF;
+    --read-tick: #7dd3fc;
+    --error-text: #ff8792;
+    --success-text: var(--success);
+    --warning-text: var(--warning);
+    --primary-soft: rgba(138, 248, 255, 0.18);
+    --primary-text: var(--primary);
+    --shadow-sm: 0 0 15px rgba(138, 248, 255, 0.4);
+    --shadow-md: 0 0 25px rgba(138, 248, 255, 0.5);
+    --shadow-lg: 0 0 40px rgba(138, 248, 255, 0.6);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+a {
+  color: var(--primary-text);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.error-banner {
+  background: rgba(255, 95, 109, 0.1);
+  border: 1px solid rgba(255, 95, 109, 0.3);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.error-banner svg {
+  color: var(--error-text);
+}
+
+.error-banner-text {
+  color: var(--error-text);
+}
+
+.yarl__container {
+  --yarl__color_backdrop: rgba(0, 0, 0, 0.92);
+}
+.yarl__button {
+  --yarl__color_button: rgba(255, 255, 255, 0.9);
+}

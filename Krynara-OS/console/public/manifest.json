@@ -1,0 +1,23 @@
+{
+  "short_name": "Krynara-OS",
+  "name": "Krynara-OS System Monitor",
+  "description": "Local-first AI operating system and public data command console.",
+  "icons": [
+    {
+      "src": "/logo-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#050A0E",
+  "display": "standalone",
+  "theme_color": "#050A0E"
+}

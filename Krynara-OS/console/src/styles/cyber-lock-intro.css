@@ -1,0 +1,369 @@
+.cyber-lock-wall {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgba(0, 218, 255, .2), transparent 33%),
+    radial-gradient(ellipse at 50% 50%, rgba(8, 58, 76, .68), transparent 68%),
+    linear-gradient(120deg, #06111b, #04121d 46%, #07101c);
+  color: #d4f1f3;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+[data-theme='moonlight'] button.cyber-lock-wall:not(:disabled) {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+}
+
+.cyber-lock-wall::before,
+.cyber-lock-wall::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.cyber-lock-wall::before {
+  z-index: -1;
+  background:
+    linear-gradient(rgba(138, 248, 255, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 248, 255, .09) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at center, #000 18%, transparent 85%);
+}
+
+.cyber-lock-wall::after {
+  z-index: 2;
+  border: 1px solid rgba(138, 248, 255, .3);
+  box-shadow: inset 0 0 90px rgba(0, 206, 232, .12);
+}
+
+.cyber-lock-wall:focus-visible {
+  outline: 2px solid #8af8ff;
+  outline-offset: -8px;
+}
+
+.cyber-lock-wall:disabled {
+  cursor: wait;
+}
+
+.cyber-lock-wall:hover {
+  box-shadow: none;
+}
+
+.cyber-lock-wall.is-unlocking {
+  animation: cyber-lock-wall-fade 4.2s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.cyber-lock-grid {
+  position: absolute;
+  inset: 4vh 3vw;
+  border: 1px solid rgba(138, 248, 255, .23);
+  background:
+    linear-gradient(90deg, transparent 49.9%, rgba(138, 248, 255, .08) 50%, transparent 50.1%),
+    linear-gradient(0deg, transparent 49.9%, rgba(138, 248, 255, .08) 50%, transparent 50.1%);
+  clip-path: polygon(0 0, 18% 0, 20% 2%, 80% 2%, 82% 0, 100% 0, 100% 100%, 80% 100%, 78% 98%, 22% 98%, 20% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.cyber-lock-grid::before,
+.cyber-lock-grid::after {
+  position: absolute;
+  z-index: 1;
+  right: 7%;
+  left: 7%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 248, 255, .45), transparent);
+  content: '';
+}
+
+.cyber-lock-grid::before {
+  top: 16%;
+}
+
+.cyber-lock-grid::after {
+  bottom: 16%;
+}
+
+.cyber-lock-emitter {
+  position: absolute;
+  z-index: 0;
+  width: min(660px, 94vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(113, 237, 255, .16);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 174, 231, .08), transparent 68%);
+  box-shadow: 0 0 90px rgba(0, 174, 231, .12), inset 0 0 90px rgba(0, 174, 231, .08);
+  pointer-events: none;
+  animation: cyber-lock-emitter-turn 80s linear infinite;
+}
+
+.cyber-lock-emitter::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 2deg,
+    rgba(99, 233, 255, .36) 0deg .35deg,
+    transparent .35deg 9deg
+  );
+  mask-image: radial-gradient(transparent 62%, #000 63%, #000 64%, transparent 65%);
+  content: '';
+}
+
+.cyber-lock-emitter::after {
+  position: absolute;
+  inset: 22%;
+  border: 1px dashed rgba(138, 248, 255, .24);
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(0, 205, 235, .12);
+  content: '';
+}
+
+.cyber-lock-telemetry {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(138, 248, 255, .62);
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.cyber-lock-telemetry-top-left {
+  top: 8%;
+  left: 8%;
+}
+
+.cyber-lock-telemetry-top-right {
+  top: 8%;
+  right: 8%;
+}
+
+.cyber-lock-telemetry-bottom-left {
+  bottom: 8%;
+  left: 8%;
+}
+
+.cyber-lock-telemetry-bottom-right {
+  right: 8%;
+  bottom: 8%;
+}
+
+.cyber-lock-telemetry-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, #8af8ff, transparent);
+  box-shadow: 0 0 8px rgba(138, 248, 255, .8);
+}
+
+.cyber-lock-scan {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(138, 248, 255, .025) 46%, rgba(138, 248, 255, .16) 50%, transparent 54%),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(138, 248, 255, .018) 6px);
+  opacity: .72;
+  pointer-events: none;
+  animation: cyber-lock-scan 8s linear infinite;
+}
+
+.cyber-lock-content {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
+}
+
+.cyber-lock-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(212, 241, 243, .72);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.cyber-lock-logo {
+  width: min(300px, 54vw);
+  height: min(300px, 54vw);
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: grayscale(1) sepia(1) saturate(3) hue-rotate(135deg) brightness(1.55) drop-shadow(0 0 28px rgba(72, 235, 255, .78));
+}
+
+.cyber-lock-title {
+  color: #c9fcff;
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: .34em;
+  text-shadow: 0 0 18px rgba(74, 236, 255, .8);
+}
+
+.cyber-lock-prompt {
+  margin-top: 10px;
+  padding: 14px 26px;
+  border: 1px solid rgba(138, 248, 255, .58);
+  background: linear-gradient(110deg, rgba(7, 27, 38, .5), rgba(9, 51, 65, .72), rgba(7, 27, 38, .5));
+  box-shadow: 0 0 28px rgba(0, 206, 232, .2), inset 0 0 22px rgba(0, 206, 232, .13);
+  color: #8af8ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(138, 248, 255, .8);
+}
+
+.cyber-lock-ripple {
+  position: absolute;
+  z-index: 1;
+  width: 18vmax;
+  aspect-ratio: 1;
+  border: 1px solid rgba(138, 248, 255, .92);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(0, 221, 255, .5), inset 0 0 30px rgba(0, 221, 255, .32);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.1);
+}
+
+.is-unlocking .cyber-lock-ripple {
+  animation: cyber-lock-ripple 3.8s cubic-bezier(.16, .64, .3, 1) both;
+}
+
+.is-unlocking .cyber-lock-ripple-two {
+  animation-delay: .18s;
+}
+
+.is-unlocking .cyber-lock-ripple-three {
+  animation-delay: .36s;
+}
+
+.is-unlocking .cyber-lock-content {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(.86);
+}
+
+.is-unlocking::before {
+  animation: cyber-lock-collapse 4.2s ease-in-out both;
+}
+
+.is-unlocking::after {
+  animation: cyber-lock-border 4.2s ease-in-out both;
+}
+
+@keyframes cyber-lock-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes cyber-lock-ripple {
+  0% { opacity: 0; transform: scale(.1); }
+  8% { opacity: .9; }
+  72% { opacity: .34; }
+  100% { opacity: 0; transform: scale(9); }
+}
+
+@keyframes cyber-lock-collapse {
+  0% { opacity: 1; filter: brightness(1); }
+  34% { opacity: .9; filter: brightness(1.25); }
+  72% { opacity: .52; filter: brightness(1.75); }
+  100% { opacity: 0; filter: brightness(2.2); }
+}
+
+@keyframes cyber-lock-border {
+  0% { opacity: 1; box-shadow: inset 0 0 90px rgba(0, 206, 232, .12); }
+  68% { opacity: .65; box-shadow: inset 0 0 180px rgba(0, 206, 232, .32); }
+  100% { opacity: 0; box-shadow: inset 0 0 240px rgba(0, 206, 232, .45); }
+}
+
+@keyframes cyber-lock-wall-fade {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1) blur(0); }
+  25% { opacity: .96; }
+  58% { opacity: .82; filter: brightness(1.2) blur(0); }
+  82% { opacity: .4; filter: brightness(1.55) blur(2px); }
+  100% { opacity: 0; transform: scale(1.035); filter: brightness(1.8) blur(8px); }
+}
+
+@keyframes cyber-lock-emitter-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .cyber-lock-grid {
+    inset: 3vh 3vw;
+  }
+
+  .cyber-lock-emitter {
+    width: 120vw;
+  }
+
+  .cyber-lock-telemetry {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .cyber-lock-telemetry-top-left,
+  .cyber-lock-telemetry-bottom-left {
+    left: 6%;
+  }
+
+  .cyber-lock-telemetry-top-right {
+    right: 6%;
+  }
+
+  .cyber-lock-telemetry-bottom-right {
+    display: none;
+  }
+
+  .cyber-lock-status {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .cyber-lock-title {
+    letter-spacing: .2em;
+  }
+
+  .cyber-lock-telemetry-bottom-left {
+    bottom: 5%;
+  }
+
+  .cyber-lock-prompt {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-lock-scan {
+    animation: none;
+  }
+
+  .is-unlocking .cyber-lock-ripple,
+  .is-unlocking::before,
+  .is-unlocking::after,
+  .cyber-lock-wall.is-unlocking {
+    animation-duration: .01ms;
+  }
+
+  .cyber-lock-emitter {
+    animation: none;
+  }
+
+  .cyber-lock-content {
+    transition-duration: .01ms;
+  }
+}

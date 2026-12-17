@@ -1,0 +1,5 @@
+{
+  "prompt": "Now Generate an image of BMW M3 Competition",
+  "quality": "hd",
+  "model": "black-forest-labs/flux.1-schnell"
+}

@@ -1,0 +1,22 @@
+{
+  "aliveModels": [],
+  "dead": [
+    {
+      "model": "google/gemma-3-4b-it",
+      "status": "PROVIDER UNAVAILABLE",
+      "detail": "account inference route not found"
+    },
+    {
+      "model": "ibm/granite-3.0-3b-a800m-instruct",
+      "status": "PROVIDER UNAVAILABLE",
+      "detail": "account inference route not found"
+    },
+    {
+      "model": "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+      "status": "PROVIDER UNAVAILABLE",
+      "detail": "account inference route not found"
+    }
+  ],
+  "nvidiaKeyWorks": false,
+  "testedAt": "2026-11-03T10:24:56.116Z"
+}

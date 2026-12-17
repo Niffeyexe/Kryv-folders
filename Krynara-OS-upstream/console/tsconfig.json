@@ -1,0 +1,55 @@
+﻿{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "src/main.tsx",
+    "src/KrynaraApp.tsx",
+    "src/features/settings/**/*",
+    "src/features/social/**/*",
+    "src/features/swarm/SwarmSettingsPanel.tsx",
+    "src/components/hud/**/*",
+    "src/services/persistentStorage.d.ts",
+    "src/services/quotaManager.d.ts",
+    "src/lib/**/*",
+    "src/hooks/**/*",
+    "src/stores/**/*",
+    "src/supabase/**/*",
+    "src/types/**/*"
+  ],
+  "exclude": [
+    "src/brain",
+    "src/components",
+    "src/features/comms",
+    "src/features/news",
+    "src/features/swarm/swarmEngine.ts",
+    "src/features/world",
+    "src/features/world-view",
+    "src/pages",
+    "src/queries",
+    "src/routes",
+    "src/services/osint",
+    "src/App.tsx"
+  ]
+}
